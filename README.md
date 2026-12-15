@@ -38,8 +38,8 @@ flowchart LR
     RAW --> SENSOR["Airflow: S3KeySensor"]
     SENSOR --> BUILD["Airflow: dbt_build"]
     BUILD --> DBT["dbt + DuckDB"]
-    DBT --> STG["S3 staging"]
-    DBT --> QUAR["S3 quarantine"]
+    DBT --> STG["S3 staging<br/>staging.parquet"]
+    DBT --> QUAR["S3 staging<br/>quarantine.parquet"]
     DBT --> MART["S3 mart"]
 ```
 
@@ -173,7 +173,7 @@ HTTP → raw → staging / quarantine → hourly_rentals → аналитиче�
 Для запуска dbt непосредственно на компьютере (вне Airflow) используются локальный профиль и параметры S3-доступа из `.env`:
 
 ```powershell
-uv run --env-file .env dbt debug --project-dir dbt --profiles-dir dbt
+uv run --env-file .env dbt debug --project-dir dbt --profiles-dir dbt --vars '{"source_ingested_on": "2026-12-15", "dataset_slug": "bike-sharing"}'
 
 uv run --env-file .env dbt build --project-dir dbt --profiles-dir dbt --vars '{"source_ingested_on": "2026-12-15", "dataset_slug": "bike-sharing"}'
 ```
