@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: staging
+    description: "Подготовленные почасовые данные без критических нарушений качества."
+    columns:
+      - name: dteday
+        description: "Дата почасового наблюдения."
+        data_tests:
+          - not_null
+
+      - name: hr
+        description: "Час суток, от 0 до 23."
+        data_tests:
+          - not_null
+
+      - name: cnt
+        description: "Общее количество аренд велосипедов за час."
+        data_tests:
+          - not_null
+
+  - name: hourly_rentals
+    description: "Аналитическая витрина почасовых аренд велосипедов."
+    columns:
+      - name: dteday
+        data_tests:
+          - not_null
+
+      - name: hr
+        data_tests:
+          - not_null
+
+      - name: rentals_count
+        data_tests:
+          - not_null
