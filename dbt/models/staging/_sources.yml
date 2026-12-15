@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Исходные данные проекта Bike Sharing Dataset."
+    tables:
+      - name: hour
+        description: "Почасовые данные об аренде велосипедов."
+        meta:
+          external_location: "s3://raw/bike-sharing/ingested_on={{ var('source_ingested_on') }}/hour.csv"
